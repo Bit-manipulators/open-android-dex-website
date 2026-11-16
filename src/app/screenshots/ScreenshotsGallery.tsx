@@ -184,7 +184,7 @@ export function ScreenshotsGallery() {
 
               {/* Modal Image */}
               <div
-                style={{ position: "relative" }}
+                style={{ position: "relative", aspectRatio: "16 / 9" }}
                 className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#08090D] border border-white/[0.06]"
               >
                 <Image

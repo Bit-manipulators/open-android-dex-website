@@ -166,7 +166,7 @@ export function Hero() {
 
               {/* Real Screenshot Preview */}
               <div
-                style={{ position: "relative" }}
+                style={{ position: "relative", aspectRatio: "16 / 9" }}
                 className="relative aspect-[16/9] w-full overflow-hidden rounded-b-xl bg-[#08090D]"
               >
                 <Image
