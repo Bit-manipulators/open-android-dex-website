@@ -135,5 +135,8 @@ This Next.js App Router application is optimized for zero-configuration deployme
 
 ## 📜 License & Provenance
 
-Open Android DeX website is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.  
-All product media, documentation, and releases are distributed under the official [Open Android DeX](https://github.com/Bit-manipulators/open-android-dex) project.
+© 2026 Bit-manipulators. All rights reserved.
+
+The Open Android DeX website source code and the upstream application are licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See the [LICENSE](LICENSE) file for the full license text.
+
+All product media, documentation, and official release packages are maintained by the **[Bit-manipulators](https://github.com/Bit-manipulators)** organization.

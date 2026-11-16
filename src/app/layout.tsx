@@ -30,9 +30,9 @@ export const metadata: Metadata = {
     "Multi-window Android",
     "Open Source DeX",
   ],
-  authors: [{ name: "Bit Manipulators", url: "https://github.com/Bit-manipulators/open-android-dex" }],
-  creator: "Bit Manipulators",
-  publisher: "Bit Manipulators",
+  authors: [{ name: "Bit-manipulators", url: "https://github.com/Bit-manipulators/open-android-dex" }],
+  creator: "Bit-manipulators",
+  publisher: "Bit-manipulators",
   applicationName: "Open Android DeX",
   robots: {
     index: true,

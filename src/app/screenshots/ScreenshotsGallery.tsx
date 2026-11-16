@@ -218,9 +218,11 @@ export function ScreenshotsGallery() {
                   <video
                     src={selectedItem.videoSrc || "/screenshots/open_android_dex_demo.mp4"}
                     poster={selectedItem.src}
+                    preload="metadata"
                     controls
                     autoPlay
                     loop
+                    muted
                     playsInline
                     className="w-full h-full object-contain"
                   >

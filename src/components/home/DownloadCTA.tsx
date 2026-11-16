@@ -47,7 +47,7 @@ export function DownloadCTA() {
   return (
     <section id="downloads" className="py-24 border-t border-white/[0.06] bg-[#08090D] relative overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-80 bg-gradient-to-t from-[#5B8CFF]/10 via-[#8B75FF]/5 to-transparent blur-3xl pointer-events-none -z-10" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-80 bg-gradient-to-t from-[#5B8CFF]/[0.05] via-transparent to-transparent blur-2xl pointer-events-none -z-10" />
 
       <Container size="default">
         {/* Section Header */}

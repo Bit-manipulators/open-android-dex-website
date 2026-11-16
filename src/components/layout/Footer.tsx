@@ -199,9 +199,11 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#929BAA]">
-          <p>
-            &copy; <CopyrightYear /> Open Android DeX. Developed by Bit Manipulators under the GNU GPL-3.0 License.
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-center sm:text-left">
+            <p>&copy; <CopyrightYear /> Bit-manipulators. All rights reserved.</p>
+            <span className="hidden sm:inline text-white/[0.15]">&bull;</span>
+            <p>Released under the GNU General Public License v3.0.</p>
+          </div>
 
           <a
             href="https://github.com/Bit-manipulators/open-android-dex"

@@ -65,7 +65,7 @@ export default function AboutPage() {
               Modern smartphones carry formidable multi-core processors, high-performance GPUs, and ample RAM. However, OEM desktop modes (like Samsung DeX and Motorola Ready For) remain locked to proprietary flagships and actively exclude the Linux desktop ecosystem.
             </p>
             <p className="text-xs text-[#929BAA] leading-relaxed">
-              <strong>Open Android DeX</strong> was founded by <strong>Bit Manipulators</strong> to dismantle these artificial boundaries. We provide an open, universal, multi-window environment that turns any Android device (Android 10&ndash;16) into a desktop workstation on Windows 11 and Linux hosts without root access or vendor lock-in.
+              <strong>Open Android DeX</strong> was founded by <strong>Bit-manipulators</strong> to dismantle these artificial boundaries. We provide an open, universal, multi-window environment that turns any Android device (Android 10&ndash;16) into a desktop workstation on Windows 11 and Linux hosts without root access or vendor lock-in.
             </p>
           </Card>
 
@@ -185,7 +185,7 @@ export default function AboutPage() {
             Open Android DeX is licensed under the <strong>GNU General Public License v3.0 (GPL-3.0)</strong>.
           </span>
           <span className="font-mono text-[11px] text-[#F5F7FA]">
-            Copyright &copy; 2026 Bit Manipulators
+            &copy; 2026 Bit-manipulators. All rights reserved.
           </span>
         </div>
       </Container>

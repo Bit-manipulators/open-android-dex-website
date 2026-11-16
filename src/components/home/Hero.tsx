@@ -37,8 +37,8 @@ function GithubIcon({ className = "h-4 w-4" }: { className?: string }) {
 export function Hero() {
   return (
     <section className="relative pt-12 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
-      {/* Background ambient radial lights */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-[#5B8CFF]/10 via-[#8B75FF]/5 to-transparent blur-3xl pointer-events-none -z-10" />
+      {/* Background ambient lighting */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-[#5B8CFF]/[0.05] via-transparent to-transparent blur-2xl pointer-events-none -z-10" />
 
       <Container size="default">
         <div className="flex flex-col items-center text-center">

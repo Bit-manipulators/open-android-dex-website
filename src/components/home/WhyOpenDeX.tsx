@@ -63,7 +63,7 @@ export function WhyOpenDeX() {
           </div>
 
           {/* Open Android DeX */}
-          <div className="rounded-2xl bg-[#111621] p-6 sm:p-8 border border-[#5B8CFF]/30 shadow-[0_4px_30px_-5px_rgba(91,140,255,0.15)] relative overflow-hidden">
+          <div className="rounded-2xl bg-[#111621] p-6 sm:p-8 border border-[#5B8CFF]/20 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.6)] relative overflow-hidden">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2 text-[#5B8CFF]">
                 <Unlock className="h-5 w-5" />
