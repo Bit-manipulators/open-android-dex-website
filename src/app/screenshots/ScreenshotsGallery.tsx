@@ -6,6 +6,8 @@ import {
   Maximize2,
   X,
   ExternalLink,
+  Play,
+  Video,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
@@ -17,29 +19,41 @@ interface GalleryItem {
   category: "workspace" | "demo" | "details";
   description: string;
   src: string;
+  videoSrc?: string;
   aspect: string;
+  isVideo?: boolean;
   isGif?: boolean;
 }
 
 const GALLERY_ITEMS: GalleryItem[] = [
   {
+    id: "live-demo-video",
+    title: "Interactive Live Session Video Demo (60 FPS)",
+    category: "demo",
+    description:
+      "Full video recording demonstrating active multi-window Android multitasking, smooth window dragging, resizing, and instant taskbar switching.",
+    src: "/screenshots/open_android_dex_desktop_recording.jpg",
+    videoSrc: "/screenshots/open_android_dex_demo.mp4",
+    aspect: "aspect-[16/9]",
+    isVideo: true,
+  },
+  {
+    id: "desktop-recording-env",
+    title: "Linux Wayland Session & Status Tray Integration",
+    category: "workspace",
+    description:
+      "Desktop environment running on Linux Wayland with app drawer dock (ChatGPT, Claude, Chrome, Bitwarden), device battery telemetry, and connected device status.",
+    src: "/screenshots/open_android_dex_desktop_recording.jpg",
+    aspect: "aspect-[16/9]",
+  },
+  {
     id: "clean-workspace",
-    title: "Clean Multi-Window Desktop Workspace",
+    title: "Multi-Window Workstation Canvas",
     category: "workspace",
     description:
       "True multi-window Android workstation running on Linux & Windows 11 with resizable floating apps, taskbar, and zero system bar clutter.",
     src: "/screenshots/open_android_dex_screenshort.png",
     aspect: "aspect-[16/9]",
-  },
-  {
-    id: "live-demo",
-    title: "Live Interactive Session & Window Dragging",
-    category: "demo",
-    description:
-      "Real-time 60 FPS video capture demonstrating smooth window dragging, resizing, app drawer browsing, and instant taskbar switching.",
-    src: "/screenshots/open_android_dex_demo.gif",
-    aspect: "aspect-[16/9]",
-    isGif: true,
   },
   {
     id: "app-icon-branding",
@@ -76,13 +90,13 @@ export function ScreenshotsGallery() {
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
           <Badge variant="accent" size="sm" className="mb-3">
-            Product Showcase
+            Product Showcase &amp; Reference Demos
           </Badge>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#F5F7FA]">
             Screenshots &amp; Visual Demos
           </h1>
           <p className="mt-3 text-xs sm:text-sm text-[#929BAA] max-w-xl leading-relaxed">
-            Authentic, un-retouched interface screenshots and live screen recordings extracted directly from the Open Android DeX repository.
+            Authentic, un-retouched interface screenshots and live screen recordings extracted directly from active Open Android DeX workstation sessions.
           </p>
 
           {/* Filter Pills */}
@@ -114,7 +128,7 @@ export function ScreenshotsGallery() {
             >
               <div className="relative w-full rounded-xl overflow-hidden bg-[#08090D] border border-white/[0.04]">
                 <div
-                  style={{ position: "relative" }}
+                  style={{ position: "relative", aspectRatio: item.aspect === "aspect-square" ? "1 / 1" : "16 / 9" }}
                   className={`relative w-full ${item.aspect}`}
                 >
                   <Image
@@ -126,9 +140,16 @@ export function ScreenshotsGallery() {
                     className="object-contain object-center group-hover:scale-[1.01] transition-transform duration-200"
                   />
                   <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                    <span className="p-2 rounded-full bg-black/70 text-white border border-white/20 backdrop-blur-sm">
-                      <Maximize2 className="h-4 w-4" />
-                    </span>
+                    {item.isVideo ? (
+                      <span className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/80 text-white text-xs font-medium border border-white/20 backdrop-blur-sm">
+                        <Play className="h-3.5 w-3.5 fill-white text-white" />
+                        <span>Play Video Demo</span>
+                      </span>
+                    ) : (
+                      <span className="p-2 rounded-full bg-black/70 text-white border border-white/20 backdrop-blur-sm">
+                        <Maximize2 className="h-4 w-4" />
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -138,13 +159,19 @@ export function ScreenshotsGallery() {
                   <h3 className="text-sm font-semibold text-[#F5F7FA] group-hover:text-[#5B8CFF] transition-colors">
                     {item.title}
                   </h3>
+                  {item.isVideo && (
+                    <span className="flex items-center gap-1 text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#5B8CFF]/20 text-[#5B8CFF] border border-[#5B8CFF]/30 shrink-0">
+                      <Video className="h-3 w-3" />
+                      60 FPS Video
+                    </span>
+                  )}
                   {item.isGif && (
                     <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#8B75FF]/20 text-[#8B75FF] border border-[#8B75FF]/30 shrink-0">
                       Live GIF
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-[#929BAA] leading-relaxed">
+                <p className="text-xs text-[#929BAA] leading-relaxed line-clamp-2">
                   {item.description}
                 </p>
               </div>
@@ -155,8 +182,8 @@ export function ScreenshotsGallery() {
         {/* Lightbox Modal */}
         {selectedItem && (
           <div
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
             onClick={() => setSelectedItem(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md transition-opacity"
             role="dialog"
             aria-modal="true"
           >
@@ -182,32 +209,47 @@ export function ScreenshotsGallery() {
                 </button>
               </div>
 
-              {/* Modal Image */}
+              {/* Modal Content: Video vs Image */}
               <div
-                style={{ position: "relative", aspectRatio: "16 / 9" }}
-                className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#08090D] border border-white/[0.06]"
+                style={{ position: "relative", aspectRatio: selectedItem.aspect === "aspect-square" ? "1 / 1" : "16 / 9" }}
+                className={`relative w-full ${selectedItem.aspect} rounded-xl overflow-hidden bg-[#08090D] border border-white/[0.06] flex items-center justify-center`}
               >
-                <Image
-                  src={selectedItem.src}
-                  alt={selectedItem.title}
-                  fill
-                  unoptimized={selectedItem.isGif}
-                  sizes="1200px"
-                  className="object-contain"
-                />
+                {selectedItem.isVideo ? (
+                  <video
+                    src={selectedItem.videoSrc || "/screenshots/open_android_dex_demo.mp4"}
+                    poster={selectedItem.src}
+                    controls
+                    autoPlay
+                    loop
+                    playsInline
+                    className="w-full h-full object-contain"
+                  >
+                    <source src={selectedItem.videoSrc} type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                ) : (
+                  <Image
+                    src={selectedItem.src}
+                    alt={selectedItem.title}
+                    fill
+                    unoptimized={selectedItem.isGif}
+                    sizes="1200px"
+                    className="object-contain"
+                  />
+                )}
               </div>
 
               {/* Modal Footer */}
               <div className="flex items-center justify-between text-xs text-[#929BAA] pt-2">
-                <span>Direct capture from Bit-manipulators/open-android-dex</span>
+                <span>Verified capture from Bit-manipulators/open-android-dex</span>
                 <Button
-                  href={selectedItem.src}
+                  href={selectedItem.videoSrc || selectedItem.src}
                   external
                   variant="outline"
                   size="sm"
                   rightIcon={<ExternalLink className="h-3 w-3" />}
                 >
-                  Open Original Image
+                  {selectedItem.isVideo ? "Open Original MP4 Video" : "Open Original Image"}
                 </Button>
               </div>
             </div>

@@ -10,6 +10,7 @@ import {
   ExternalLink,
   ShieldCheck,
   Maximize2,
+  Play,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Container } from "../ui/Container";
@@ -110,9 +111,18 @@ export function Hero() {
             </Button>
 
             <Button
+              href="#demo"
+              variant="outline"
+              size="lg"
+              leftIcon={<Play className="h-4 w-4 text-[#8B75FF]" />}
+            >
+              Watch Video Demo
+            </Button>
+
+            <Button
               href="https://github.com/Bit-manipulators/open-android-dex"
               external
-              variant="outline"
+              variant="ghost"
               size="lg"
               leftIcon={<GithubIcon className="h-4 w-4" />}
               rightIcon={<ExternalLink className="h-3.5 w-3.5 text-[#929BAA]" />}
